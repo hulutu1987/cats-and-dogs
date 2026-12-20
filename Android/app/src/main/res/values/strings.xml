@@ -1,0 +1,32 @@
+<resources>
+    <string name="home_open_update">有新帖，刷新并查看</string>
+    <string name="home_update_gone">这条动态已不在更新列表中</string>
+    <string name="refresh_home">刷新首页</string>
+    <string name="share_post">分享贴文</string>
+    <string name="share_preview">%1$s 的分享卡片，%2$s</string>
+    <string name="share_more">更多分享</string>
+    <string name="share_image">分享图片</string>
+    <string name="share_copy">复制链接</string>
+    <string name="share_target">分享到%1$s</string>
+    <string name="share_no_apps">没有可用的分享应用</string>
+    <string name="share_unavailable">无法直接打开该平台，请在系统分享中选择应用</string>
+    <string name="share_public_page">获得链接的人无需登录即可查看。</string>
+    <string name="share_public_snapshot">获得链接的人无需登录即可查看分享时的内容。</string>
+    <string name="share_attach_link">附带公开链接</string>
+    <string name="share_creating_link">正在生成链接…</string>
+    <string name="share_creating_card">正在生成卡片…</string>
+    <string name="web_link_insecure">此网址使用不安全的 HTTP 连接。可复制链接或在浏览器打开。</string>
+    <string name="app_name" translatable="false">cats&amp;dogs</string>
+    <string name="sign_in_to_app">登录 %1$s</string>
+    <string name="studio_character_count">%1$d / %2$d</string>
+    <string name="automatic_city_notice">发帖和转发时获取并显示大致城市，发布前可移除。</string>
+    <string name="ai_translate_with_google">使用 Google 翻译</string>
+    <string name="ai_translate_download">下载语言包翻译</string>
+    <string name="ai_translation_unsupported">暂不支持该语言组合</string>
+    <string name="ai_translation_retry">本机翻译暂不可用 · 重试</string>
+    <string name="ai_translation_downloading">正在等待 Wi-Fi 或下载语言包…</string>
+    <string name="ai_translation_preparing">正在准备本机翻译…</string>
+    <string name="voice_duration">%1$d″</string>
+    <string name="voice_expand_text">展开文字</string>
+    <string name="voice_collapse_text">收起文字</string>
+</resources>

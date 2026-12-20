@@ -1,0 +1,118 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def debugEndpoint = providers.gradleProperty('catsdogsDevEndpoint').getOrElse('http://10.0.2.2:8787')
+def releaseEndpoint = providers.gradleProperty('catsdogsReleaseEndpoint').getOrElse('')
+def firebaseConfigFile = rootProject.file('../Service/deploy/firebase/client.json')
+def testConfig = firebaseConfigFile.isFile() ? new groovy.json.JsonSlurper().parse(firebaseConfigFile) : [:]
+def firebaseKey = testConfig.apiKey ?: ''
+def liveScript = rootProject.file('../Service/deploy/full/live.js')
+def liveConfigFile = rootProject.file('../Service/deploy/full/client.json')
+def liveConfig = liveConfigFile.isFile() ? new groovy.json.JsonSlurper().parse(liveConfigFile) : [:]
+def liveKey = liveConfig.apiKey ?: ''
+def liveAssets = tasks.register('prepareGoogleFullScript', Sync) {
+    from(liveScript)
+    into(layout.buildDirectory.dir('generated/assets/googleFull'))
+}
+if (firebaseKey && (!(firebaseKey ==~ /[A-Za-z0-9_-]+/) || testConfig.projectId != 'catsdogs-text-example')) {
+    throw new GradleException('Invalid cats&dogs online test client configuration')
+}
+if (!(debugEndpoint ==~ /https?:\/\/[A-Za-z0-9.:-]+/)) throw new GradleException('Invalid development endpoint')
+if (releaseEndpoint && !(releaseEndpoint ==~ /https:\/\/[A-Za-z0-9.:-]+/)) throw new GradleException('HTTPS required for release')
+android {
+    namespace 'com.example.catsdogs'
+    compileSdk 36
+    defaultConfig {
+        // Isolated development install identity, independent of any published package.
+        applicationId 'com.example.catsdogs'
+        minSdk 28
+        targetSdk 36
+        versionCode 89
+        versionName '1.1.0'
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.dev'
+            buildConfigField 'String', 'ENDPOINT', '"' + debugEndpoint + '"'
+        }
+        release {
+            buildConfigField 'String', 'ENDPOINT', '"' + releaseEndpoint + '"'
+        }
+        googleFull {
+            initWith debug
+            applicationIdSuffix '.dev.cloud'
+            versionNameSuffix '-google-full'
+            matchingFallbacks = ['debug']
+            buildConfigField 'String', 'ENDPOINT', '"https://catsdogs-example-default-rtdb.firebaseio.com"'
+            buildConfigField 'String', 'FIREBASE_API_KEY', '"' + (liveKey ==~ /[A-Za-z0-9_-]+/ ? liveKey : '') + '"'
+        }
+        onlineTest {
+            initWith release
+            applicationIdSuffix '.onlinetest'
+            versionNameSuffix '-test'
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+            buildConfigField 'String', 'ENDPOINT', '""'
+            buildConfigField 'String', 'FIREBASE_API_KEY', '"' + firebaseKey + '"'
+        }
+    }
+    sourceSets {
+        main.manifest.srcFile('src/shared/AndroidManifest.xml')
+        main.java.setSrcDirs(['src/shared/java'])
+        ['debug', 'release', 'googleFull'].each { name ->
+            getByName(name).manifest.srcFile('src/main/AndroidManifest.xml')
+            getByName(name).java.srcDir('src/main/java')
+        }
+        ['debug', 'release'].each { name ->
+            getByName(name).java.srcDir('src/noGoogle/java')
+        }
+        googleFull.java.srcDir('src/noPush/java')
+        googleFull.assets.srcDir(layout.buildDirectory.dir('generated/assets/googleFull').get().asFile)
+        test.java.setSrcDirs([])
+        testDebug.java.srcDir('src/test/java')
+        testRelease.java.srcDir('src/test/java')
+        testGoogleFull.java.srcDir('src/test/java')
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    googleFullImplementation 'org.mozilla:rhino:1.7.15'
+    ['debugImplementation', 'releaseImplementation', 'googleFullImplementation'].each { config ->
+        add(config, 'androidx.core:core:1.9.0')
+        add(config, 'androidx.core:core-ktx:1.9.0')
+        add(config, 'com.google.mlkit:genai-proofreading:1.0.0-beta1')
+        add(config, 'com.google.mlkit:genai-rewriting:1.0.0-beta1')
+        add(config, 'com.google.mlkit:language-id:17.0.6')
+        add(config, 'com.google.mlkit:translate:17.0.3')
+    }
+}
+
+apply from: 'push.gradle'
+apply from: 'distribution.gradle'
+
+tasks.matching { it.name == 'preGoogleFullBuild' }.configureEach {
+    dependsOn(liveAssets)
+    doFirst {
+        if (liveConfig.projectId != 'catsdogs-example' || !(liveKey ==~ /[A-Za-z0-9_-]+/) || !liveScript.isFile()) {
+            throw new GradleException('Missing or invalid Firebase test client or Google Full script')
+        }
+    }
+}
+
+tasks.matching { it.name == 'preOnlineTestBuild' }.configureEach {
+    doFirst {
+        if (!firebaseKey) throw new GradleException('Missing online test Firebase configuration in Service/deploy/firebase/client.json')
+    }
+}

@@ -1,0 +1,21 @@
+<resources>
+    <color name="canvas">#101318</color>
+    <color name="surface">#101318</color>
+    <color name="secondary_surface">#1B2129</color>
+    <color name="text_primary">#EDF2F7</color>
+    <color name="text_muted">#A3B3C5</color>
+    <color name="accent">#78B1FF</color>
+    <color name="on_accent">#092342</color>
+    <color name="accent_soft">#1B304B</color>
+    <color name="warm_soft">#49332B</color>
+    <color name="separator">#2B333E</color>
+    <color name="danger">#FFA89A</color>
+    <color name="pet_cat">#C3ACFF</color>
+    <color name="pet_dog">#FFB66C</color>
+    <color name="pet_cat_soft">#382D50</color>
+    <color name="pet_dog_soft">#473124</color>
+    <color name="pet_cat_surface">#201D2A</color>
+    <color name="pet_dog_surface">#29221F</color>
+    <color name="voice_ink">@color/pet_cat</color>
+    <color name="voice_fill">#30264B</color>
+</resources>

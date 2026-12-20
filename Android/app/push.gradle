@@ -1,0 +1,20 @@
+// Only opt-in builds link Firebase. Its Android client settings are public app configuration.
+def withFcm = providers.gradleProperty('catsdogsFcm').getOrElse('false').toBoolean()
+['debug', 'release'].each { name ->
+    android.sourceSets.getByName(name).java.srcDir(withFcm ? 'src/push/java' : 'src/noPush/java')
+}
+if (withFcm) {
+    def options = [google_app_id:'catsdogsFirebaseAppId', google_api_key:'catsdogsFirebaseApiKey',
+                   project_id:'catsdogsFirebaseProjectId', gcm_defaultSenderId:'catsdogsFirebaseSenderId']
+    options.each { resource, property ->
+        def value = providers.gradleProperty(property).getOrElse('')
+        if (!(value ==~ /[A-Za-z0-9:_\-]+/)) throw new GradleException("Missing or invalid " + property)
+        android.defaultConfig.resValue('string', resource, value)
+    }
+    android.sourceSets.main.manifest.srcFile('src/push/AndroidManifest.xml')
+    androidComponents.beforeVariants(androidComponents.selector().withBuildType('onlineTest')) {
+        it.enable = false
+    }
+    dependencies.add('debugImplementation', 'com.google.firebase:firebase-messaging:25.1.2')
+    dependencies.add('releaseImplementation', 'com.google.firebase:firebase-messaging:25.1.2')
+}

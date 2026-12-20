@@ -1,0 +1,15 @@
+{
+  "database": {"instance":"catsdogs-example-default-rtdb","rules":"database.rules.json"},
+  "hosting": {
+    "public": "reader",
+    "ignore": ["**/.*", "**/node_modules/**"],
+    "rewrites": [{"source":"/p/**","destination":"/index.html"}],
+    "headers": [{"source":"**","headers":[
+      {"key":"Content-Security-Policy","value":"default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://catsdogs-example-default-rtdb.firebaseio.com https://*.firebaseio.com"},
+      {"key":"Cache-Control","value":"no-store"},
+      {"key":"X-Content-Type-Options","value":"nosniff"},
+      {"key":"Referrer-Policy","value":"no-referrer"},
+      {"key":"X-Robots-Tag","value":"noindex, nofollow"}
+    ]}]
+  }
+}

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>cats&amp;dogs</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>cats&amp;dogs</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>catsdogs</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CATS_DOGS_API_URL</key>
+	<string>$(CATS_DOGS_API_URL)</string>
+	<key>CatsDogsPrivacyURL</key>
+	<string>$(CATS_DOGS_PRIVACY_URL)</string>
+	<key>CatsDogsSupportURL</key>
+	<string>$(CATS_DOGS_SUPPORT_URL)</string>
+<!--
+#if CATS_DOGS_DEBUG
+-->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>连接你选择的局域网社区服务，浏览热榜、发布贴文和参与评论。</string>
+<!--
+#endif
+-->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>单次或自动添加城市时，用大致位置识别所在城市。城市名随帖子显示，发布前可移除。</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>当你点「下载」时，将帖子图片或你自己发布的视频添加到系统相册。</string>
+	<key>NSCameraUsageDescription</key>
+	<string>拍摄照片并在发帖前预览。点「发布」后，所选照片会提交给 cats&amp;dogs 服务。</string>
+
+	<key>NSMicrophoneUsageDescription</key>
+	<string>录制可试听的语音评论。启用设备转写后，可将录音转成可编辑的文字。点「发表」时，录音和配文会随评论提交。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>使用设备上的语音识别，为录制或选取的语音评论生成可编辑的文字。</string>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>

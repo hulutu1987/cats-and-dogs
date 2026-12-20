@@ -1,0 +1,66 @@
+// assembleRelease/bundleRelease can be used offline without a public endpoint or upload key.
+// CI must run verifyReleaseForUpload against the signed AAB before handing it to Play.
+def productionOrigin = { String raw ->
+    if (!raw || !(raw ==~ /https:\/\/[A-Za-z0-9.-]+(:[0-9]{1,5})?/)) return false
+    URI uri
+    try { uri = new URI(raw) } catch (URISyntaxException ignored) { return false }
+    def host = uri.host?.toLowerCase(Locale.ROOT)
+    if (!host || host.length() > 253 || host.endsWith('.') || uri.port == 0 || uri.port > 65535) return false
+    def labels = host.tokenize('.')
+    if (labels.size() < 2 || !(labels.last() ==~ /[a-z]{2,63}|xn--[a-z0-9-]+/)) return false
+    if (labels.last() in ['localhost','local','invalid','test','internal','example','lan','home','arpa']) return false
+    if (labels.takeRight(2).join('.') in ['example.com','example.net','example.org','nip.io','sslip.io','localtest.me']) return false
+    !labels.any { it ==~ /(?:^|.*-)(?:dev|debug|test|staging|sandbox|localhost)(?:-.*|[0-9]*)/ }
+}
+def endpoint = providers.gradleProperty('catsdogsReleaseEndpoint').getOrElse('')
+if (endpoint && !productionOrigin(endpoint)) {
+    throw new GradleException('catsdogsReleaseEndpoint must be a public production HTTPS origin without path or credentials')
+}
+tasks.register('testProductionOrigin') {
+    group = 'verification'
+    doLast {
+        ['','http://api.brand.com','https://localhost','https://10.0.2.2:8787','https://127.0.0.1',
+         'https://host.local','https://api.example.com','https://staging.brand.com','https://test2.brand.com',
+         'https://demo.invalid','https://api-debug.brand.com','https://user@api.brand.com','https://api.brand.com/v1',
+         'https://api.brand.com:0','https://api.brand.com:65536','https://127.0.0.1.nip.io'].each {
+            if (productionOrigin(it)) throw new GradleException("Bad origin accepted: " + it)
+        }
+        ['https://api.brand.com','https://api2.brand.com:8443'].each {
+            if (!productionOrigin(it)) throw new GradleException("Valid origin rejected: " + it)
+        }
+    }
+}
+tasks.named('check').configure { dependsOn 'testProductionOrigin' }
+
+def signedBundle = providers.gradleProperty('catsdogsSignedBundle').map { rootProject.file(it) }
+        .getOrElse(layout.buildDirectory.file('outputs/bundle/release/app-release.aab').get().asFile)
+tasks.register('verifyReleaseForUpload') {
+    group = 'verification'
+    description = 'Check the supplied signed Android App Bundle and production API origin without publishing.'
+    mustRunAfter 'bundleRelease'
+    doLast {
+        if (!productionOrigin(endpoint)) throw new GradleException('Missing production catsdogsReleaseEndpoint. Release may compile, but cannot be uploaded.')
+        if (!signedBundle.isFile() || !signedBundle.name.endsWith('.aab')) throw new GradleException('Supply an existing signed Release .aab via -PcatsdogsSignedBundle')
+        def found = false
+        def signer = null
+        new java.util.jar.JarFile(signedBundle, true).withCloseable { archive ->
+            if (!archive.getEntry('base/manifest/AndroidManifest.xml')) throw new GradleException('Not an Android App Bundle')
+            archive.entries().each { entry ->
+                if (entry.isDirectory() || entry.name ==~ /(?i)META-INF\/(MANIFEST\.MF|[^\/]+\.(SF|RSA|DSA|EC))/) return
+                // JarFile validates signatures during the read, including the per-entry digest.
+                archive.getInputStream(entry).withCloseable { stream ->
+                    if (entry.name ==~ /base\/dex\/classes[0-9]*\.dex/) {
+                        if (new String(stream.readAllBytes(), 'ISO-8859-1').contains(endpoint + (char)0)) found = true
+                    } else stream.transferTo(OutputStream.nullOutputStream())
+                }
+                def cert = entry.certificates?.find()
+                if (!cert) throw new GradleException('Bundle has unsigned entries. Sign with the registered Play upload key.')
+                if (cert.subjectX500Principal.name.toLowerCase(Locale.ROOT).contains('cn=android debug')) throw new GradleException('Debug signing key is not an upload key')
+                if (signer && signer != cert) throw new GradleException('Bundle has inconsistent signers')
+                signer = cert
+            }
+        }
+        if (!found) throw new GradleException('The signed AAB does not contain the configured production origin')
+        logger.lifecycle('Validated AAB signature and configured API origin. Confirm the upload certificate with Play Console.')
+    }
+}

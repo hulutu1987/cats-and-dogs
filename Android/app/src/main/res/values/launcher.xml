@@ -1,0 +1,4 @@
+<resources>
+    <color name="launcher_yellow">#FFE343</color>
+    <item name="launcher_name" type="string">@string/app_name</item>
+</resources>

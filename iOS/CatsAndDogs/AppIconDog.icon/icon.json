@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "阿猫阿狗 · 一起眨眼",
+          "image-name-specializations": [
+            {
+              "value": "Neighbors.png"
+            },
+            {
+              "appearance": "tinted",
+              "value": "Theme.svg"
+            }
+          ],
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "name": "cats&dogs",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.12
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:1.00000,0.83137,0.06275,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:0.91765,0.75294,0.03137,1.00000"
+      }
+    }
+  ]
+}

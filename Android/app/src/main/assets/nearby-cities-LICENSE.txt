@@ -1,0 +1,5 @@
+Nearby city names and city centers derived from the GeoNames cities15000 extract.
+Source: https://download.geonames.org/export/dump/cities15000.zip
+Copyright GeoNames and contributors. Licensed under Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+Adaptations: retained populated places and administrative seats, selected the place name and coordinates, rounded coordinates to 0.001 degree. The extract contains city centers, not boundary polygons.

@@ -1,0 +1,74 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function validOrigin(data, key) {
+      return !(key in data) || (data[key] is string
+          && data[key].matches('[^\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]{1,80}')
+          && data[key].matches('.*[^\\p{Z}].*'));
+    }
+
+    function validText(data, limit, extra) {
+      return data.keys().hasAll(['authorId', 'text', 'createdAt'])
+          && data.keys().hasOnly(['authorId', 'text', 'createdAt'].concat(extra))
+          && data.authorId is string
+          && data.text is string
+          && data.text.size() > 0
+          && data.text.matches('(?s).*[^[:space:]].*')
+          && data.text.size() <= limit
+          && data.createdAt is timestamp;
+    }
+
+    function createsOwnText(limit, extra) {
+      return signedIn()
+          && validText(request.resource.data, limit, extra)
+          && request.resource.data.authorId == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+    }
+
+    function ownsText() {
+      return signedIn() && resource.data.authorId == request.auth.uid;
+    }
+
+    function editsOwnText(limit, extra) {
+      return ownsText()
+          && validText(request.resource.data, limit, extra)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text']);
+    }
+
+    function canUseThread(post) {
+      return signedIn() && exists(/databases/$(database)/documents/posts/$(post));
+    }
+
+    match /posts/{post} {
+      allow read: if signedIn();
+      allow create: if createsOwnText(3000, ['deviceModel', 'locationCity'])
+          && validOrigin(request.resource.data, 'deviceModel')
+          && validOrigin(request.resource.data, 'locationCity');
+      allow update: if editsOwnText(3000, ['deviceModel', 'locationCity']);
+      // Firestore keeps subcollections when a document is deleted. Only the admin
+      // cleanup workflow may remove a thread, including all children.
+      allow delete: if false;
+
+      match /comments/{comment} {
+        allow read: if canUseThread(post);
+        allow create: if canUseThread(post) && createsOwnText(1000, []);
+        allow update: if canUseThread(post) && editsOwnText(1000, []);
+        allow delete: if canUseThread(post) && ownsText();
+      }
+
+      match /votes/{uid} {
+        allow get: if canUseThread(post) && uid == request.auth.uid;
+        allow create, update: if canUseThread(post) && uid == request.auth.uid
+            && request.resource.data.keys().hasOnly(['value'])
+            && request.resource.data.value is int
+            && request.resource.data.value in [-1, 1];
+        allow delete: if canUseThread(post) && uid == request.auth.uid;
+      }
+    }
+  }
+}

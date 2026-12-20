@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>cats&amp;dogs · 贴文</title>
+  <link rel="icon" href="/mark.png" type="image/png">
+  <!--preview-->
+  <meta property="og:title" content="cats&amp;dogs · 分享的贴文">
+  <meta property="og:description" content="点开阅读贴文，无需安装 App 或登录。">
+  <meta property="og:image" content="https://catsdogs-example.web.app/share-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="cats&amp;dogs 的猫猫和狗狗">
+  <meta name="twitter:title" content="cats&amp;dogs · 分享的贴文">
+  <meta name="twitter:description" content="点开阅读贴文，无需安装 App 或登录。">
+  <meta name="twitter:image" content="https://catsdogs-example.web.app/share-preview.png">
+  <!--/preview-->
+  <meta property="og:site_name" content="cats&amp;dogs">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/reader.css">
+  <script defer src="/reader.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="/mark.png" width="42" height="42" alt="">
+      <strong>cats&amp;dogs</strong>
+    </header>
+    <section id="pending" role="status">
+      <p id="status">正在读取贴文…</p>
+      <button hidden id="retry" type="button">重试</button>
+      <noscript>请允许 JavaScript 以读取这条贴文。</noscript>
+    </section>
+    <article hidden id="post" aria-live="polite">
+      <aside hidden id="repost"><bdi id="by"></bdi> 转发<p id="note" dir="auto"></p></aside>
+      <div class="author">
+        <span id="initial" aria-hidden="true"></span>
+        <div><bdi id="name"></bdi><time id="time"></time></div>
+      </div>
+      <h1 hidden dir="auto" id="title"></h1>
+      <p hidden dir="auto" id="lead"></p>
+      <img hidden id="cover" alt="带原作者署名的贴文卡片" decoding="async">
+      <div dir="auto" id="body"></div>
+      <footer>
+        <button hidden type="button" id="share">分享</button>
+        <button type="button" id="copy">复制链接</button>
+        <a id="open">打开 cats&amp;dogs</a>
+        <input readonly hidden id="fallback" aria-label="贴文链接">
+        <span id="result" role="status"></span>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

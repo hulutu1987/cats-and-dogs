@@ -1,0 +1,16 @@
+{
+  "name": "cats-and-dogs-tools",
+  "private": true,
+  "description": "Optional tools for building and checking shared artwork and testing the web reader",
+  "scripts": {
+    "test": "node Artwork/check-stickers.cjs",
+    "art:avatars": "node Artwork/avatars.cjs",
+    "art:stickers": "node Artwork/render.cjs --mascots",
+    "art:icons": "node Artwork/affinity-icons.cjs",
+    "art:preview": "node Artwork/share-preview.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1",
+    "sharp": "0.35.6"
+  }
+}

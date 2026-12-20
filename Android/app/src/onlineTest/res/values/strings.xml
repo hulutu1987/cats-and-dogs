@@ -1,0 +1,3 @@
+<resources>
+    <string name="automatic_city_notice">开启后，写新帖时会获取大致城市。城市名随公开贴文展示，发布前可单独移除。</string>
+</resources>
