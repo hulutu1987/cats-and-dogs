@@ -5,9 +5,17 @@
 </h1>
 
 <p align="center">
+  <strong>支持 AI 工具，拒绝 AI 生成内容</strong><br>
+  <strong>Human creativity first. AI for assistance only.</strong>
+</p>
+
+**一起打造人类思考的新高地。** 在 cats&dogs，分享你拍下的瞬间，讲述亲身经历，写下让你改变看法的那个细节。AI 可以帮你润色文字、翻译贴文、转写语音评论。故事和观点来自你。
+
+**Help us build a home for independent thought.** Share a photo you took, a moment you remember, or the detail that changed your mind. AI can help you polish a sentence, translate a post, or transcribe a voice comment. Your voice and perspective are what matter here.
+
+<p align="center">
   <a id="support"></a>
-  在 iOS 和 Android 上分享日常，用猫猫赞或狗狗赞表达喜欢。<br>
-  Share everyday moments and react with a cat or a dog on iOS and Android.
+  用猫猫赞或狗狗赞表达喜欢 · iOS &amp; Android · React with a cat or a dog
 </p>
 
 > **💛 资助 · Support**  **USDT (ERC-20)**
@@ -41,14 +49,19 @@ iOS shows the open-source build with sample posts on an iPhone 17 Pro simulator.
 
 | 中文 | English |
 | --- | --- |
+| **原创与 AI**　请发布自己的作品。禁止发布或转发全部或部分由 AI 生成的图片和视频。 | **Original work** · Share your own work. We don’t allow posts or reposts with images or videos generated in whole or in part by AI. |
+| **可选的 AI 工具**　在「我 → 设置 → AI 与语言」按需开启写作、翻译和语音转写。可预览译文、恢复原文。具体支持取决于设备、系统和语言。 | **Optional AI tools** · Choose writing, translation and transcription tools in your profile settings. Preview a translation or restore the original. Availability varies by device, OS and language. |
 | **猫狗兴趣值**　两种赞都表示喜欢。阅读、发帖和互动会影响自己的猫狗倾向，只有本人可见。 | **Cat and dog affinity** · Both reactions are positive. The posts you read, write and interact with shape a private affinity score. |
 | **发现与关注**　关注作者，接收新帖提醒。模糊搜索支持话题推荐，猫系、狗系、短帖和长文榜每 10 分钟更新。 | **Discovery** · Follow authors, catch new posts and find topics with fuzzy search and suggestions. Cat, dog, short-post and article rankings refresh every 10 minutes. |
 | **短动态与长文**　拖动图片排序，选择 4、6、9 格或横排。长文支持封面、标题、前文和行内媒体。草稿自动保存，发布前可预览。 | **Publishing** · Drag photos into order and choose a 4, 6 or 9-tile grid or a horizontal strip. Articles support covers, titles, introductions and inline media. Drafts save automatically, and you can preview before posting. |
 | **评论与分享**　发送文字、语音和猫狗表情，展开查看语音转写。转发时保留原帖卡片，公开链接可在浏览器阅读。 | **Comments and sharing** · Reply with text, voice or stickers. Expand a voice comment to read its transcript. Reposts include the original post card, and public links open in a browser. |
-| **创作辅助**　编辑时可选择目标语言、预览译文并恢复原文。辅助写作、翻译和转写取决于设备及系统支持。 | **Writing tools** · Pick a target language, preview a translation and restore the original. Writing assistance, translation and transcription depend on device and OS support. |
 
 短动态每天最多 3 篇，长文每周最多 1 篇，未使用的额度不累积。<br>
 Each account can publish up to three short posts per day and one article per week. Unused slots do not roll over.
+
+**如何保护原创**　Python 服务检查图片和视频的[来源信息](Service/MEDIA.md)。识别到 AI 生成声明会拦截整篇贴文，不扣发布次数。来源信息可能缺失，服务也不会自动判定文字是否由 AI 撰写。公开媒体还须经过[人工审核](Service/MODERATION.md)。
+
+**How we protect original work** · The Python service checks [media provenance](Service/MEDIA.md). If a photo or video declares AI generation, the service blocks the entire post without using a publishing slot. Provenance data can be missing. The service doesn’t classify text as AI-written. Public media also goes through [human review](Service/MODERATION.md).
 
 ## 本地运行 · Quick start
 
