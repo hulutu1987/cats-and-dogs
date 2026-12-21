@@ -5,17 +5,29 @@
 </h1>
 
 <p align="center">
+  <strong>对标 X 和微博的全开源公共社交平台</strong><br>
+  A fully open-source social network for public conversation, inspired by X and Weibo.
+</p>
+
+<p align="center">
+  <a href="iOS/">iOS · SwiftUI</a> ·
+  <a href="Android/">Android · Kotlin</a> ·
+  <a href="Service/">可自建服务端 · Python backend</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
+
+<p align="center">
   <strong>支持 AI 工具，拒绝 AI 生成内容</strong><br>
   <strong>Human creativity first. AI for assistance only.</strong>
 </p>
 
-**一起打造人类思考的新高地。** 在 cats&dogs，分享你拍下的瞬间，讲述亲身经历，写下让你改变看法的那个细节。AI 可以帮你润色文字、翻译贴文、转写语音评论。故事和观点来自你。
+**一起打造人类思考的新高地。** 发一条短动态，分享你拍下的瞬间。写一篇长文，讲讲什么改变了你的看法。关注作者，转发原帖，加入热门话题的讨论。AI 可以帮你润色文字、翻译贴文、转写语音评论。故事和观点来自你。
 
-**Help us build a home for independent thought.** Share a photo you took, a moment you remember, or the detail that changed your mind. AI can help you polish a sentence, translate a post, or transcribe a voice comment. Your voice and perspective are what matter here.
+**Help us build a home for independent thought.** Share a photo in a short post or write an article about what changed your mind. Follow writers, repost their work and join conversations on trending topics. AI can help you edit, translate and transcribe. The stories and ideas are yours.
 
 <p align="center">
   <a id="support"></a>
-  用猫猫赞或狗狗赞表达喜欢 · iOS &amp; Android · React with a cat or a dog
+  用猫猫赞或狗狗赞表达喜欢 · React with a cat or a dog
 </p>
 
 > **💛 资助 · Support**  **USDT (ERC-20)**
